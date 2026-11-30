@@ -5,6 +5,9 @@ date: "2026-10-20"
 badge: "Очный практикум • ПП РФ № 2464"
 excerpt: "Практикум ведут инструкторы: сотрудник МЧС, бригада скорой помощи или аккредитованный преподаватель. 1 000 руб./чел."
 show_on_home: true
+related_category: "grazhdanskaya-oborona-i-antiterror"
+related_programs: ["praktikum-obuchenie-okazaniyu-pervoy-pomoschi-na-sluchay-porazheniya-oskolkami", "okazanie-pervoy-pomoschi-postradavshim", "instruktor-po-obucheniyu-pervoy-pomoschi"]
+seo_title: "Первая помощь при поражении осколками БПЛА и ракетной атаке: практикум в Челябинске"
 ---
 
 Практикум проводят инструкторы по обучению первой помощи: действующий сотрудник МЧС / бригады скорой медицинской помощи / аккредитованный преподаватель.

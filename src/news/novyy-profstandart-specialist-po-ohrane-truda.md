@@ -5,6 +5,9 @@ date: "2026-11-18"
 badge: "С 1 марта 2027 • Приказ № 324н"
 excerpt: "Меняются требования к образованию, стажу, работе с микротравмами и цифровыми платформами."
 show_on_home: true
+related_category: "ohrana-truda"
+related_programs: ["specialist-po-ohrane-truda", "upravlenie-tehnosfernoy-bezopasnostyu", "ocenka-i-upravlenie-professionalnymi-riskami-v-organizacii"]
+seo_title: "Новый профстандарт «Специалист в области охраны труда» с 1 марта 2027 года: что изменится"
 ---
 
 Новый профстандарт специалиста по охране труда с 1 марта 2027 года: что изменится для бизнеса и работников

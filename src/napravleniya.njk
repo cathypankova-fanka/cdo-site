@@ -24,7 +24,7 @@ permalink: "/napravleniya/{{ cat.data.slug }}/"
     </div>
     <label class="search">
       <svg class="ic"><use href="#i-search"/></svg>
-      <input type="search" placeholder="Поиск по {{ list.length }} программам направления…" data-search-input aria-label="Поиск программы">
+      <input type="search" placeholder="Поиск по {{ list.length }} {{ list.length | plural('программе', 'программам', 'программам') }} направления…" data-search-input aria-label="Поиск программы">
     </label>
   </div>
 </section>
@@ -32,13 +32,60 @@ permalink: "/napravleniya/{{ cat.data.slug }}/"
 <div class="container catalog" data-search-scope>
   <section data-search-group>
     <div class="pgrid pgrid--compact">
-      {%- for item in list %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
+      {%- for item in list | featuredFirst %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
     </div>
   </section>
   <p class="empty" data-search-empty hidden>Ничего не нашлось. <button class="linklike" type="button" data-lead>Оставьте заявку</button> — подберём программу.</p>
-  {%- if cat.content and cat.content | striptags %}
-  <div class="prose seo-text">{{ cat.content | safe }}</div>
-  {%- endif %}
 </div>
+
+{%- if cat.content | striptags | trim %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="prose seo-text">
+      <h2>{{ cat.data.title }}: обучение в Челябинске</h2>
+      {{ cat.content | safe }}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if cat.data.faq and cat.data.faq.length %}
+<section class="section">
+  <div class="container container--narrow">
+    <h2 class="h2">Частые вопросы</h2>
+    <div class="faq">
+      {%- for f in cat.data.faq %}
+      <details class="faq__item"{% if loop.first %} open{% endif %}>
+        <summary>{{ f.q }}</summary>
+        <div class="faq__a">{{ f.a | md | safe }}</div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- set topicNews = (collections.news | where("related_category", cat.data.slug)) | limit(3) %}
+{%- if topicNews.length %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head"><h2 class="h2">Статьи по теме</h2><a class="link-arrow" href="/novosti/">Все новости <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="news-grid">
+      {%- for item in topicNews %}{% include "partials/news-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="container">
+    <h2 class="h2">Другие направления обучения</h2>
+    <div class="cat-pills cat-pills--wide">
+      {%- for c in collections.categories %}{% if c.data.slug != cat.data.slug %}
+      <a class="pill" href="/napravleniya/{{ c.data.slug }}/">{{ c.data.title }}</a>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
 
 {% include "partials/cta.njk" %}

@@ -1,10 +1,13 @@
 ---
-title: "СМК модуль «Разработка, внедрение и внутренний аудит СМК в соответствии с требованиями ГОСТ Р ИСО 9001-2015, ГОСТ РВ 0015-002-2020 ГОСТ Р ИСО 9001-2015, ГОСТ РВ 0015-002-2020 и ГОСТ Р ИСО 19011-2021 с учетом рекомендаций ГОСТ РВ 0015-003-2024»"
+title: "СМК модуль «Разработка, внедрение и внутренний аудит СМК в соответствии с требованиями ГОСТ Р ИСО 9001-2015, ГОСТ РВ 0015-002-2020 и ГОСТ Р ИСО 19011-2021 с учетом рекомендаций ГОСТ РВ 0015-003-2024»"
 slug: "nabor-gruppy-smk-iso-9001"
 date: "2026-11-25"
 badge: "Набор группы • 14–15 декабря"
 excerpt: "2 дня очного обучения (09:00–16:30). Стоимость 25 000 руб., членам ЮУТПП и от 2 человек — скидка 10%."
 show_on_home: true
+related_category: "delovye-programmy"
+related_programs: ["ochnyy-onlayn-kurs-razrabotka-vnedrenie-i-vnutrenniy-audit-smk-v-sootvetstvii-s", "vnedrenie-integrirovannoy-sistemy-menedzhmenta-v-sootvetstvii-s-trebovaniyami", "gost-rv-0015-003-2024-poryadok-proverki-smk-organizaciy-postavlyayuschih"]
+seo_title: "Набор группы СМК по ГОСТ Р ИСО 9001 и ГОСТ РВ 0015-002: очное обучение 14–15 декабря"
 ---
 
 ####

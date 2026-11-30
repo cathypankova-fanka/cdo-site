@@ -13,6 +13,18 @@ pageType: news
 <div class="container container--narrow article-wrap">
   {%- if image %}<img class="article-cover" src="{{ image }}" alt="{{ title }}">{% endif %}
   <article class="prose">{{ content | safe }}</article>
+  {%- set relCat = (collections.categories | where("slug", related_category))[0] %}
+  {%- set relProgs = collections.programs | bySlugs(related_programs) %}
+  {%- if not relProgs.length and relCat %}{% set relProgs = collections.programs | where("category", related_category) | featuredFirst | limit(4) %}{% endif %}
+  {%- if relProgs.length %}
+  <section class="related-programs">
+    <h2 class="h3">Программы обучения по теме</h2>
+    <div class="pgrid pgrid--compact">
+      {%- for item in relProgs | limit(6) %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
+    </div>
+    {%- if relCat %}<p><a class="link-arrow" href="/napravleniya/{{ relCat.data.slug }}/">Все программы направления «{{ relCat.data.title }}» <svg class="ic"><use href="#i-arrow"/></svg></a></p>{% endif %}
+  </section>
+  {%- endif %}
   <div class="article-cta card">
     <div><b>Нужно обучение по этой теме?</b><br>Оставьте заявку — подберём программу и формат.</div>
     <button class="btn btn--accent" type="button" data-lead>Оставить заявку</button>

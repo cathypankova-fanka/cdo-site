@@ -130,6 +130,27 @@ content:
       - name: body
         label: Текст новости
         type: rich-text
+      - name: related_category
+        label: Направление по теме статьи (под статьёй появятся программы этого направления, а статья — на страницах его программ)
+        type: select
+        options:
+          values:
+            - { value: ohrana-truda, label: "Охрана труда" }
+            - { value: pozharnaya-bezopasnost, label: "Пожарная безопасность" }
+            - { value: promyshlennaya-i-elektrobezopasnost, label: "Промышленная и электробезопасность" }
+            - { value: raboty-povyshennoy-opasnosti, label: "Работы повышенной опасности" }
+            - { value: rabochie-professii, label: "Рабочие профессии" }
+            - { value: transportnaya-bezopasnost, label: "Транспортная безопасность и БДД" }
+            - { value: stroitelnaya-bezopasnost, label: "Строительная безопасность" }
+            - { value: grazhdanskaya-oborona-i-antiterror, label: "Гражданская оборона и антитеррор" }
+            - { value: ekologiya, label: "Экология" }
+            - { value: radiacionnaya-bezopasnost, label: "Радиационная безопасность" }
+            - { value: specialnye-kursy, label: "Специальные курсы" }
+            - { value: delovye-programmy, label: "Деловые программы: ВЭД, СМК, патенты" }
+      - name: related_programs
+        label: Конкретные программы под статьёй (необязательно) — адрес программы латиницей, например stropalschik
+        type: string
+        list: true
       - name: show_on_home
         label: Показывать на главной в блоке «Актуально»
         type: boolean
@@ -181,10 +202,23 @@ content:
         type: string
         required: true
       - name: seo_title
-        label: "SEO: заголовок (необязательно)"
+        label: "SEO: заголовок страницы направления"
         type: string
+      - name: program_lead
+        label: Фраза для описания программ в поиске (например, «обучение по охране труда по ПП РФ № 2464»)
+        type: string
+      - name: program_text
+        label: Текст для программ этого направления, у которых нет своего описания (жирный — **текст**, абзацы — пустой строкой)
+        type: text
+      - name: faq
+        label: Частые вопросы (показываются на странице направления и в поиске)
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Вопрос, type: string }
+          - { name: a, label: Ответ, type: text }
       - name: body
-        label: Текст внизу страницы направления (для продвижения, необязательно)
+        label: Текст внизу страницы направления (для продвижения)
         type: rich-text
 
   # ---------------- СВЕДЕНИЯ ОБ ОРГАНИЗАЦИИ ----------------

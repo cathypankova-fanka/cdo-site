@@ -11,7 +11,7 @@
     <div>
       <h3 class="footer__h">Направления</h3>
       <ul class="footer__list">
-        {%- for c in collections.categories | limit(7) %}
+        {%- for c in collections.categories %}
         <li><a href="/napravleniya/{{ c.data.slug }}/">{{ c.data.title }}</a></li>
         {%- endfor %}
         <li><a href="/programmy/">Все программы →</a></li>

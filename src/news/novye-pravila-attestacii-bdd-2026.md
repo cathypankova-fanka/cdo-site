@@ -1,10 +1,13 @@
 ---
-title: "Новые правила для ответственных за БДД в 2026 году: успейте подготовить сотрудников в Центре делового образования ЮУТП"
+title: "Новые правила для ответственных за БДД в 2026 году: успейте подготовить сотрудников в Центре делового образования ЮУТПП"
 slug: "novye-pravila-attestacii-bdd-2026"
 date: "2026-11-12"
 badge: "БДД • 304-ФЗ и Приказ Минтранса № 221"
 excerpt: "Если в организации есть хотя бы один автомобиль, в штате обязательно должны быть аттестованные специалисты по БДД и контролёр технического состояния ТС."
 show_on_home: true
+related_category: "transportnaya-bezopasnost"
+related_programs: ["specialist-po-bezopasnosti-dorozhnogo-dvizheniya-na-avtomobilnom-transporte", "kontroler-tehnicheskogo-sostoyaniya-transportnyh-sredstv-avtomobilnogo-i", "povyshenie-kvalifikacii-specialistov-v-oblasti-bezopasnosti-dorozhnogo", "bezopasnost-dorozhnogo-dvizheniya-na-avtomobilnom-transporte"]
+seo_title: "Новые правила аттестации специалистов по БДД в 2026 году: что делать работодателю"
 ---
 
 В связи со вступлением в силу масштабной реформы, регулирующей деятельность специалистов, отвечающих за безопасность дорожного движения (Федеральный закон от 31.07.2025 № 304-ФЗ и Приказ Минтранса РФ от 18.05.2026 № 221).

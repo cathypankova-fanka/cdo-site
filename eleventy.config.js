@@ -1,6 +1,7 @@
 const { HtmlBasePlugin } = require("@11ty/eleventy");
 const { slugify } = require("./lib/translit.js");
 const markdownIt = require("markdown-it");
+const seo = require("./lib/seo.js");
 
 const md = markdownIt({ html: true, linkify: true, typographer: false });
 
@@ -24,6 +25,7 @@ module.exports = function (eleventyConfig) {
 
   // ---------- Фильтры ----------
   eleventyConfig.addFilter("slug", (s) => slugify(s));
+  eleventyConfig.addFilter("cleanTitle", (s) => seo.cleanTitle(s));
   eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
   eleventyConfig.addFilter("mdInline", (s) => (s ? md.renderInline(String(s)) : ""));
   eleventyConfig.addFilter("striptags", (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
@@ -34,6 +36,13 @@ module.exports = function (eleventyConfig) {
     return cut.slice(0, cut.lastIndexOf(" ")) + "…";
   });
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((i) => (i.data ? i.data[key] : i[key]) === val));
+  // Программы по списку адресов (slug), в заданном порядке
+  eleventyConfig.addFilter("bySlugs", (arr, slugs) => {
+    const list = Array.isArray(slugs) ? slugs : slugs ? [slugs] : [];
+    return list.map((s) => (arr || []).find((i) => i.url && i.url.endsWith(`/${s}/`))).filter(Boolean);
+  });
+  eleventyConfig.addFilter("exceptUrl", (arr, url) => (arr || []).filter((i) => i.url !== url));
+  eleventyConfig.addFilter("featuredFirst", (arr) => [...(arr || [])].sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0)));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("dateRu", (d) => {

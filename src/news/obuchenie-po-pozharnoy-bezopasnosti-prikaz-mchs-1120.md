@@ -5,6 +5,9 @@ date: "2026-10-01"
 badge: "Пожарная безопасность • Приказ МЧС № 1120"
 excerpt: "Кто обязан проходить обучение мерам пожарной безопасности, программы повышения квалификации ПК 1, ПК 3, ПК 4 и переподготовка на 256 часов."
 show_on_home: true
+related_category: "pozharnaya-bezopasnost"
+related_programs: ["perepodgotovka-po-dopolnitelnoy-professionalnoy-programme-specialist-po", "pk1-dop-prog-pov-kval-dlya-glavnyh-specialistov-tehnicheskogo-i", "pk2-dop-prog-pov-kval-dlya-lic-otvetstvennyh-za-obespechenie-pozh-bezopasnosti", "pk4-dopolnitelnaya-professionalnaya-programma-povysheniya-kvalifikacii-dlya-lic"]
+seo_title: "Обучение по пожарной безопасности по приказу МЧС № 1120: кто обязан и какие программы"
 ---
 
 В соответствии с приказом МЧС РФ от 16.12.2024 № 1120 «Об определении порядка, видов, сроков обучения лиц, осуществляющих трудовую или служебную деятельность, по программам противопожарного инструктажа, требований к содержанию указанных программ, порядка их утверждения и согласования и категорий лиц, проходящих обучение по дополнительным профессиональным программам в области пожарной безопасности»

@@ -259,6 +259,21 @@ a.topbar__item:hover { color: #fff; }
 .pager a { min-width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--c-line); text-decoration: none; font-weight: 700; }
 .pager a[aria-current] { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
 
+/* FAQ, связанные материалы */
+.faq { display: grid; gap: 10px; margin-top: 24px; }
+.faq__item { border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: #fff; }
+.faq__item summary { cursor: pointer; padding: 16px 48px 16px 20px; font-weight: 700; color: var(--c-ink); list-style: none; position: relative; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; position: absolute; right: 20px; top: 12px; font-size: 1.4rem; color: var(--c-primary); }
+.faq__item[open] summary::after { content: "−"; }
+.faq__a { padding: 0 20px 16px; }
+.faq__a p { margin: 0; }
+.related-programs { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--c-line); }
+.related-programs .pgrid { margin: 16px 0; }
+.related-cat { margin-top: 2em; padding: 14px 18px; background: var(--c-tint); border-radius: var(--radius-sm); }
+.cat-pills--wide { margin-top: 16px; }
+.section--pt-sm { padding-top: 0; }
+
 /* Подвал */
 .footer { background: #0a1f3e; color: #a9bbd6; padding: 64px 0 0; font-size: .93rem; }
 .footer__grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; gap: 40px; }
