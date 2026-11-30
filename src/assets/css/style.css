@@ -259,30 +259,14 @@ a.topbar__item:hover { color: #fff; }
 .pager a { min-width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--c-line); text-decoration: none; font-weight: 700; }
 .pager a[aria-current] { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
 
-/* Основные предложения */
-.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.offer { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--c-line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); border-top: 4px solid var(--c-primary); }
-.offer--wide { grid-column: 1 / -1; border-top-color: var(--c-accent); background: linear-gradient(180deg, #fffbeb 0, #fff 140px); }
-.offer--wide .offer__title { font-size: 1.55rem; }
-.offer__badge { align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--c-primary) 10%, #fff); color: var(--c-primary); margin-bottom: 12px; }
-.offer--wide .offer__badge { background: #fef3c7; color: #92400e; }
-.offer__title { font-size: 1.2rem; margin-bottom: 12px; }
-.offer__title a { color: var(--c-ink); text-decoration: none; }
-.offer__title a:hover { color: var(--c-primary); }
-.offer__text { font-size: .97rem; }
-.offer__text p, .offer__text ol, .offer__text ul { margin: 0 0 .7em; }
-.offer__more { margin: 0 0 14px; font-weight: 700; font-size: .92rem; }
-.offer__items { background: var(--c-tint); border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 18px; }
-.offer__intro { margin: 0 0 10px; font-weight: 600; color: var(--c-ink); font-size: .95rem; }
-.offer__items ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.offer__items li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: #fff; border-radius: 8px; font-weight: 600; color: var(--c-ink); font-size: .95rem; }
-.offer__item-btn { flex: none; border: 1px solid var(--c-primary); background: #fff; color: var(--c-primary); border-radius: 999px; padding: 4px 12px; font-size: .8rem; font-weight: 700; cursor: pointer; }
-.offer__item-btn:hover { background: var(--c-primary); color: #fff; }
-.offer__after { margin: 10px 0 0; font-size: .9rem; }
-.offer__foot { display: flex; align-items: center; gap: 16px; margin-top: auto; flex-wrap: wrap; }
-.offer__phone { font-weight: 800; color: var(--c-ink); text-decoration: none; }
-@media (max-width: 960px) { .offers { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .offer { padding: 20px; } .offer__items li { flex-direction: column; align-items: flex-start; } }
+/* Основные предложения (карточки на главной) */
+.ncard--accent { border: 2px solid var(--c-accent); box-shadow: var(--shadow); }
+.ncard--accent .badge { background: #fef3c7; color: #92400e; }
+.ncard__intro { margin: 0 0 6px; font-size: .9rem; font-weight: 600; color: var(--c-ink); }
+.ncard__items { margin: 0 0 16px; padding-left: 1.1em; font-size: .92rem; }
+.ncard__items li { margin: 4px 0; }
+.ncard__items .linklike { text-align: left; font-weight: 600; }
+.ncard__lead { font-weight: 700; font-size: .88rem; }
 
 /* FAQ, связанные материалы */
 .faq { display: grid; gap: 10px; margin-top: 24px; }

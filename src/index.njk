@@ -24,7 +24,7 @@ pageType: home
 
 {% include "partials/offers.njk" %}
 
-<section class="section section--tint" id="napravleniya">
+<section class="section" id="napravleniya">
   <div class="container">
     <div class="section__head">
       <h2 class="h2">Направления обучения</h2>
@@ -45,7 +45,7 @@ pageType: home
 
 {%- set featured = collections.programs | where("featured", true) %}
 {%- if featured.length %}
-<section class="section">
+<section class="section section--tint">
   <div class="container">
     <div class="section__head">
       <div>

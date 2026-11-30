@@ -1,36 +1,31 @@
-{# Основные предложения центра — блок на главной (редактируется в админке: «Основные предложения на главной») #}
+{# Основные предложения центра — компактные карточки на главной (редактируются в админке: «Основные предложения на главной») #}
 {%- set offers = collections.offers %}
 {%- if offers.length %}
-<section class="section section--offers" id="predlozheniya">
+<section class="section section--tint" id="predlozheniya">
   <div class="container">
     <div class="section__head">
       <h2 class="h2">Наши основные программы</h2>
+      <a class="link-arrow" href="/programmy/">Все программы <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="offers">
+    <div class="news-grid">
       {%- for o in offers %}
-      {%- set mainProgram = o.data.cta_program or o.data.title %}
-      <article class="offer{% if o.data.wide %} offer--wide{% endif %}">
-        {%- if o.data.badge %}<span class="offer__badge">{{ o.data.badge }}</span>{% endif %}
-        <h3 class="offer__title">{% if o.data.more_url %}<a href="{{ o.data.more_url }}">{{ o.data.title }}</a>{% else %}{{ o.data.title }}{% endif %}</h3>
-        <div class="offer__text">{{ o.content | safe }}</div>
-        {%- if o.data.more_url %}<p class="offer__more">👉 <a href="{{ o.data.more_url }}">{{ o.data.more_label or "Подробнее" }}</a></p>{% endif %}
-        {%- if o.data.items and o.data.items.length %}
-        <div class="offer__items">
-          {%- if o.data.items_intro %}<p class="offer__intro">{{ o.data.items_intro | mdInline | safe }}</p>{% endif %}
-          <ul>
+      <article class="ncard{% if o.data.highlight %} ncard--accent{% endif %}">
+        <div class="ncard__body">
+          {%- if o.data.badge %}<span class="badge">{{ o.data.badge }}</span>{% endif %}
+          <h3 class="ncard__title">{% if o.data.more_url %}<a href="{{ o.data.more_url }}">{{ o.data.title }}</a>{% else %}{{ o.data.title }}{% endif %}</h3>
+          {%- if o.data.excerpt %}<p class="ncard__text">{{ o.data.excerpt }}</p>{% endif %}
+          {%- if o.data.show_items and o.data.items and o.data.items.length %}
+          {%- if o.data.items_intro %}<p class="ncard__intro">{{ o.data.items_intro }}</p>{% endif %}
+          <ul class="ncard__items">
             {%- for it in o.data.items %}
-            <li>
-              <span>{{ it | mdInline | safe }}</span>
-              {%- if not o.data.items_plain %}<button class="offer__item-btn" type="button" data-lead data-program="{{ it | striptags }}">Заявка</button>{% endif %}
-            </li>
+            <li><button class="linklike" type="button" data-lead data-program="{{ it }}">{{ it }}</button></li>
             {%- endfor %}
           </ul>
-          {%- if o.data.after_items %}<p class="offer__after">{{ o.data.after_items | mdInline | safe }}</p>{% endif %}
-        </div>
-        {%- endif %}
-        <div class="offer__foot">
-          <button class="btn btn--accent btn--sm" type="button" data-lead data-program="{{ mainProgram | striptags }}">{{ o.data.cta_label or "Оставить заявку" }}</button>
-          <a class="offer__phone" href="tel:{{ site.phones[0].number | tel }}">{{ site.phones[0].number }}</a>
+          {%- endif %}
+          <div class="ncard__foot">
+            <button class="linklike ncard__lead" type="button" data-lead data-program="{{ o.data.title }}">Оставить заявку</button>
+            {%- if o.data.more_url %}<a class="link-arrow" href="{{ o.data.more_url }}" aria-label="Подробнее: {{ o.data.title }}">Подробнее <svg class="ic"><use href="#i-arrow"/></svg></a>{% endif %}
+          </div>
         </div>
       </article>
       {%- endfor %}
