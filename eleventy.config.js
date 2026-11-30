@@ -19,6 +19,13 @@ module.exports = function (eleventyConfig) {
   // programs — программы с отдельной страницей; programList — все, включая строки «только в списке»
   eleventyConfig.addCollection("programList", (api) => api.getFilteredByGlob("src/programs/*.md").filter(visible).sort(byOrder));
   eleventyConfig.addCollection("programs", (api) => api.getFilteredByGlob("src/programs/*.md").filter((i) => visible(i) && !i.data.list_only).sort(byOrder));
+  // Набор групп: скрытые и прошедшие (после даты окончания) не показываются
+  eleventyConfig.addCollection("groups", (api) => {
+    const today = new Date(new Date().toISOString().slice(0, 10));
+    return api.getFilteredByGlob("src/groups/*.md")
+      .filter((i) => visible(i) && (!i.data.end_date || new Date(i.data.end_date) >= today))
+      .sort((a, b) => new Date(a.data.end_date || "2999-01-01") - new Date(b.data.end_date || "2999-01-01"));
+  });
   eleventyConfig.addCollection("offers", (api) => api.getFilteredByGlob("src/offers/*.md").filter(visible).sort(byOrder));
   eleventyConfig.addCollection("categories", (api) => api.getFilteredByGlob("src/categories/*.md").sort(byOrder));
   eleventyConfig.addCollection("svedeniya", (api) => api.getFilteredByGlob("src/svedeniya/*.md").filter(visible).sort(byOrder));

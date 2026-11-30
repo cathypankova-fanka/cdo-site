@@ -6,6 +6,53 @@ media:
   output: /uploads
 
 content:
+  # ---------------- НАБОР ГРУПП ----------------
+  - name: groups
+    label: Набор групп (на главной, над основными программами)
+    type: collection
+    path: src/groups
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    exclude: [groups.11tydata.js]
+    view:
+      primary: title
+      fields: [title, dates, end_date, draft]
+      default:
+        sort: end_date
+        order: asc
+    fields:
+      - name: title
+        label: Название программы
+        type: string
+        required: true
+      - name: dates
+        label: Даты (как показывать, например «14–15 декабря»)
+        type: string
+        required: true
+      - name: end_date
+        label: Последний день обучения — после этой даты группа сама исчезнет с сайта
+        type: date
+        required: true
+      - name: format
+        label: Формат и время (например, «2 дня очного обучения (09:00–16:30)»)
+        type: string
+      - name: price
+        label: Стоимость
+        type: string
+      - name: place
+        label: Место проведения
+        type: string
+        default: "г. Челябинск, ул. Сони Кривой, д. 56, оф. 603"
+      - name: body
+        label: Дополнительный текст (необязательно)
+        type: rich-text
+      - name: more_url
+        label: Ссылка «Подробнее о программе» (например /novosti/... или /programmy/...)
+        type: string
+      - name: draft
+        label: Скрыть с сайта
+        type: boolean
+        default: false
+
   # ---------------- ОСНОВНЫЕ ПРЕДЛОЖЕНИЯ НА ГЛАВНОЙ ----------------
   - name: offers
     label: Основные предложения на главной

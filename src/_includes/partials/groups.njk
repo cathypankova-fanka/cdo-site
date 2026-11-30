@@ -1,0 +1,34 @@
+{# Набор групп на конкретные даты (админка: «Набор групп»). Если активных групп нет — блок не выводится. #}
+{%- set groups = collections.groups %}
+{%- if groups.length %}
+<section class="section section--groups" id="nabor">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Набор групп</h2>
+    </div>
+    <div class="groups">
+      {%- for g in groups %}
+      <article class="group">
+        <div class="group__date">
+          <small>Набор группы</small>
+          <b>{{ g.data.dates }}</b>
+        </div>
+        <div class="group__body">
+          <h3 class="group__title">{% if g.data.more_url %}<a href="{{ g.data.more_url }}">{{ g.data.title }}</a>{% else %}{{ g.data.title }}{% endif %}</h3>
+          <ul class="group__meta">
+            {%- if g.data.format %}<li><svg class="ic"><use href="#i-clock"/></svg>{{ g.data.format }}</li>{% endif %}
+            {%- if g.data.price %}<li><svg class="ic"><use href="#i-doc"/></svg>Стоимость: {{ g.data.price }}</li>{% endif %}
+            {%- if g.data.place %}<li><svg class="ic"><use href="#i-pin"/></svg>{{ g.data.place }}</li>{% endif %}
+          </ul>
+          {%- if g.content | striptags | trim %}<div class="group__text">{{ g.content | safe }}</div>{% endif %}
+          <div class="group__actions">
+            <button class="btn btn--accent btn--sm" type="button" data-lead data-program="Набор группы {{ g.data.dates }}: {{ g.data.title }}">Записаться в группу</button>
+            {%- if g.data.more_url %}<a class="link-arrow" href="{{ g.data.more_url }}">Подробнее о программе <svg class="ic"><use href="#i-arrow"/></svg></a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
