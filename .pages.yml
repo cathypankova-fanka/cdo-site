@@ -17,10 +17,10 @@ content:
       primary: title
       fields: [title, category, featured, draft]
       sort: [title, order]
+      search: [title, excerpt]
       default:
         sort: title
         order: asc
-        search: title
     fields:
       - name: title
         label: Название программы
@@ -104,10 +104,10 @@ content:
     view:
       primary: title
       fields: [title, date, show_on_home]
+      search: [title, excerpt]
       default:
         sort: date
         order: desc
-        search: title
     fields:
       - name: title
         label: Заголовок
