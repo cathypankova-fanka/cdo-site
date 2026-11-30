@@ -276,6 +276,18 @@ a.topbar__item:hover { color: #fff; }
 .group__text { font-size: .95rem; margin-bottom: 14px; }
 .group__text p { margin: 0 0 .5em; }
 .group__actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+/* 2–3 группы — карточки рядом, дата сверху */
+.groups--2 { grid-template-columns: repeat(2, 1fr); }
+.groups--3 { grid-template-columns: repeat(3, 1fr); }
+.groups--2 .group, .groups--3 .group { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.groups--2 .group__date, .groups--3 .group__date { flex-direction: row; align-items: baseline; gap: 10px; padding: 14px 20px; }
+.groups--2 .group__date b, .groups--3 .group__date b { font-size: 1.2rem; }
+.groups--2 .group__body, .groups--3 .group__body { display: flex; flex-direction: column; padding: 20px; }
+.groups--2 .group__meta, .groups--3 .group__meta { flex-direction: column; gap: 6px; }
+.groups--2 .group__actions, .groups--3 .group__actions { margin-top: auto; }
+.groups--3 .group__title { font-size: 1.02rem; }
+@media (max-width: 1100px) { .groups--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .groups--2, .groups--3 { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .group { grid-template-columns: 1fr; } .group__date { padding: 14px 18px; flex-direction: row; align-items: baseline; gap: 10px; } .group__date b { font-size: 1.2rem; } .group__body { padding: 18px; } }
 
 /* Основные предложения (карточки на главной) */
