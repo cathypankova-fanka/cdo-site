@@ -1,0 +1,11 @@
+{%- set p = item -%}
+<a class="pcard" href="{{ p.url }}" data-search="{{ p.data.title | lower }}">
+  <span class="pcard__title">{{ p.data.title }}</span>
+  {%- if p.data.excerpt and showExcerpt %}<span class="pcard__text">{{ p.data.excerpt }}</span>{% endif %}
+  <span class="pcard__meta">
+    {%- if p.data.format %}<span class="chip">{{ p.data.format }}</span>{% endif %}
+    {%- if p.data.hours %}<span class="chip">{{ p.data.hours }} ч.</span>{% endif %}
+    {%- if p.data.price %}<span class="chip chip--accent">{{ p.data.price }}</span>{% endif %}
+  </span>
+  <span class="pcard__more">Подробнее <svg class="ic"><use href="#i-arrow"/></svg></span>
+</a>

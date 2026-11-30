@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+pageType: svedeniya
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><a href="/svedeniya/">Сведения об образовательной организации</a>{% if page.url != "/svedeniya/" %}<span>{{ title | truncate(60) }}</span>{% endif %}</nav>
+    <h1 class="h1">{{ title }}</h1>
+  </div>
+</section>
+<div class="container side-layout">
+  <aside class="side-nav card" aria-label="Разделы">
+    <a href="/svedeniya/"{% if page.url == "/svedeniya/" %} aria-current="page"{% endif %}>Все разделы</a>
+    {%- for s in collections.svedeniya %}
+    <a href="{{ s.url }}"{% if s.url == page.url %} aria-current="page"{% endif %}>{{ s.data.title }}</a>
+    {%- endfor %}
+  </aside>
+  <article class="prose">{{ content | safe }}</article>
+</div>

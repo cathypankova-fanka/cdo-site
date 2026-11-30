@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+noindex: true
+title: Страница не найдена
+---
+<section class="page-head">
+  <div class="container container--narrow">
+    <h1 class="h1" data-404-title>Страница не найдена</h1>
+    <p class="lead" data-404-text>Возможно, страница переехала после обновления сайта. Посмотрите каталог программ или свяжитесь с нами.</p>
+    <p><a class="btn btn--accent" href="/programmy/">Каталог программ</a> <a class="btn btn--line" href="/">На главную</a></p>
+  </div>
+</section>
+{# Перенаправление со старых адресов Moodle (mod/page/view.php?id=…, course/view.php?id=…) #}
+<script>
+(function () {
+  var map = {{ redirects | json | safe }};
+  var prefix = {{ (env.prefix) | json | safe }};
+  var path = location.pathname, q = new URLSearchParams(location.search), id = q.get("id") || q.get("categoryid");
+  var target = null;
+  if (/\/mod\/page\/view\.php$/.test(path) && id) target = map.page[id];
+  else if (/\/course\/view\.php$/.test(path) && id) target = map.course[id];
+  else if (/\/course\/index\.php$/.test(path)) target = (id && map.category[id]) || "/programmy/";
+  else if (/\/login\//.test(path)) target = "/";
+  if (target) {
+    document.querySelector("[data-404-title]").textContent = "Страница переехала";
+    document.querySelector("[data-404-text]").textContent = "Перенаправляем на новый адрес…";
+    location.replace(prefix.replace(/\/$/, "") + target);
+  }
+})();
+</script>

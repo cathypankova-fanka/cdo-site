@@ -1,0 +1,113 @@
+---
+layout: layouts/base.njk
+pageType: home
+---
+<section class="hero">
+  <img class="hero__bg" src="{{ site.hero.image }}" alt="" fetchpriority="high" width="1920" height="1280">
+  <div class="container hero__in">
+    <div class="hero__content">
+      <p class="eyebrow">{{ site.hero.eyebrow }}</p>
+      <h1 class="hero__title">{{ site.hero.title }}</h1>
+      <p class="hero__sub">{{ site.hero.subtitle }}</p>
+      <div class="hero__actions">
+        <button class="btn btn--accent btn--lg" type="button" data-lead>Подобрать обучение</button>
+        <a class="btn btn--ghost btn--lg" href="/programmy/">Каталог программ</a>
+      </div>
+    </div>
+    <dl class="stats">
+      {%- for s in site.stats %}
+      <div class="stats__item"><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="napravleniya">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Направления обучения</h2>
+      <a class="link-arrow" href="/programmy/">Все {{ collections.programs.length }} программ <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="cats">
+      {%- for c in collections.categories %}
+      {%- set count = (collections.programs | where("category", c.data.slug)).length %}
+      <a class="cat" href="/napravleniya/{{ c.data.slug }}/">
+        <span class="cat__icon"><svg class="ic"><use href="#i-{{ c.data.icon or 'star' }}"/></svg></span>
+        <span class="cat__title">{{ c.data.title }}</span>
+        <span class="cat__count">{{ count }} {{ count | plural("программа", "программы", "программ") }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- set homeNews = collections.news | where("show_on_home", true) %}
+{%- if homeNews.length %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Актуально: наборы групп и изменения в законодательстве</h2>
+      <a class="link-arrow" href="/novosti/">Все новости <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="news-grid">
+      {%- for n in homeNews | limit(6) %}
+      {% set item = n %}{% include "partials/news-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- set featured = collections.programs | where("featured", true) %}
+{%- if featured.length %}
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Наши эксклюзивные очные и онлайн-программы</h2>
+    </div>
+    <div class="pgrid">
+      {%- for item in featured %}
+      {% set showExcerpt = true %}{% include "partials/program-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section--dark">
+  <div class="container">
+    <h2 class="h2">Почему выбирают ЦДО ЮУТПП</h2>
+    <div class="adv">
+      {%- for a in site.advantages %}
+      <div class="adv__item">
+        <span class="adv__icon"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about">
+    <img class="about__photo" src="{{ site.about.photo }}" alt="{{ site.about.person }}, {{ site.about.position }}" width="600" height="567" loading="lazy">
+    <div class="about__text">
+      <p class="eyebrow">Обращение директора</p>
+      <h2 class="h2">{{ site.about.title }}</h2>
+      <div class="prose">{{ site.about.text | md | safe }}</div>
+      <p class="about__sign"><b>{{ site.about.person }}</b><br>{{ site.about.position }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container seo-text prose">
+    <h2>Обучение и повышение квалификации в Челябинске</h2>
+    <p>{{ site.legal_name }} — образовательная организация дополнительного профессионального образования при Южно-Уральской торгово-промышленной палате. Мы проводим профессиональное обучение, переподготовку и повышение квалификации руководителей, специалистов и рабочих предприятий Челябинска и Челябинской области.</p>
+    <p>Основные направления: <a href="/napravleniya/ohrana-truda/">обучение по охране труда</a> по Постановлению Правительства РФ № 2464, <a href="/napravleniya/pozharnaya-bezopasnost/">пожарная безопасность</a> по приказу МЧС № 1120, <a href="/napravleniya/promyshlennaya-i-elektrobezopasnost/">промышленная и электробезопасность</a>, <a href="/napravleniya/rabochie-professii/">рабочие профессии</a> с присвоением разряда, <a href="/napravleniya/transportnaya-bezopasnost/">БДД и ДОПОГ</a>, а также деловые программы: декларант (ВЭД), патентоведение и системы менеджмента качества.</p>
+    <p>Обучение проходит очно в учебном классе на ул. Сони Кривой, 56, дистанционно или с выездом преподавателя на предприятие. По окончании выдаются документы установленного образца с внесением сведений в ФИС ФРДО.</p>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

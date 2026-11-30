@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+pageType: news
+---
+<section class="page-head">
+  <div class="container container--narrow">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><a href="/novosti/">Новости</a><span>{{ title | truncate(60) }}</span></nav>
+    {%- if badge %}<span class="badge">{{ badge }}</span>{% endif %}
+    <h1 class="h1">{{ title }}</h1>
+    <p class="muted"><time datetime="{{ page.date | dateIso }}">{{ page.date | dateRu }}</time></p>
+  </div>
+</section>
+<div class="container container--narrow article-wrap">
+  {%- if image %}<img class="article-cover" src="{{ image }}" alt="{{ title }}">{% endif %}
+  <article class="prose">{{ content | safe }}</article>
+  <div class="article-cta card">
+    <div><b>Нужно обучение по этой теме?</b><br>Оставьте заявку — подберём программу и формат.</div>
+    <button class="btn btn--accent" type="button" data-lead>Оставить заявку</button>
+  </div>
+</div>
+{%- set more = collections.news %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head"><h2 class="h2">Другие новости</h2><a class="link-arrow" href="/novosti/">Все новости <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="news-grid">
+      {%- set shown = 0 %}
+      {%- for item in more %}{% if item.url != page.url and shown < 3 %}{% set shown = shown + 1 %}{% include "partials/news-card.njk" %}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

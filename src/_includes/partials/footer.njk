@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a class="logo logo--light" href="/">
+        <img src="/uploads/migrated/logo.png" alt="" width="44" height="43" loading="lazy">
+        <span class="logo__text"><b>ЦДО ЮУТПП</b><small>Центр делового образования<br>Южно-Уральской ТПП</small></span>
+      </a>
+      <p class="footer__legal">{{ site.legal_name }}</p>
+      {%- if site.vk %}<a class="footer__vk" href="{{ site.vk }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-vk"/></svg>Мы ВКонтакте</a>{% endif %}
+    </div>
+    <div>
+      <h3 class="footer__h">Направления</h3>
+      <ul class="footer__list">
+        {%- for c in collections.categories | limit(7) %}
+        <li><a href="/napravleniya/{{ c.data.slug }}/">{{ c.data.title }}</a></li>
+        {%- endfor %}
+        <li><a href="/programmy/">Все программы →</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="footer__h">Информация</h3>
+      <ul class="footer__list">
+        <li><a href="/svedeniya/">Сведения об образовательной организации</a></li>
+        <li><a href="/svedeniya/licenziya/">Лицензия</a></li>
+        <li><a href="/svedeniya/dokumenty/">Документы</a></li>
+        <li><a href="/svedeniya/platnye-obrazovatelnye-uslugi/">Платные образовательные услуги</a></li>
+        <li><a href="/novosti/">Новости</a></li>
+        <li><a href="/politika-konfidencialnosti/">Политика обработки персональных данных</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="footer__h">Контакты</h3>
+      <ul class="footer__list footer__contacts">
+        <li>{{ site.postal_code }}, г. {{ site.city }}, {{ site.street }}, {{ site.office }}</li>
+        {%- for p in site.phones %}
+        <li><a href="tel:{{ p.number | tel }}">{{ p.number }}</a></li>
+        {%- endfor %}
+        {%- for e in site.emails %}
+        <li><a href="mailto:{{ e.email }}">{{ e.email }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {{ build.year }} {{ site.short_name }}. Все права защищены.</span>
+    <a href="#top">Наверх ↑</a>
+  </div>
+</footer>

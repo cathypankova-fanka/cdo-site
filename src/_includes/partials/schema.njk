@@ -1,0 +1,69 @@
+{%- set org = {
+  "@type": "EducationalOrganization",
+  "@id": site.url + "/#org",
+  "name": site.name,
+  "legalName": site.legal_name,
+  "alternateName": site.short_name,
+  "url": site.url + "/",
+  "logo": site.url + "/uploads/migrated/logo.png",
+  "telephone": site.phones[0].number,
+  "email": site.emails[0].email,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": site.street + ", " + site.office,
+    "addressLocality": site.city,
+    "addressRegion": site.region,
+    "postalCode": site.postal_code,
+    "addressCountry": "RU"
+  },
+  "sameAs": [site.vk]
+} -%}
+<script type="application/ld+json">
+{%- if pageType == "program" %}
+{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      "name": title,
+      "description": (excerpt or (title + " — обучение в " + site.short_name + ", " + site.city)) | striptags,
+      "url": page.url | abs(site.url),
+      "inLanguage": "ru",
+      "provider": org,
+      "educationalCredentialAwarded": document,
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "Blended" if "/" in (format or "") else ("Onsite" if format == "Очно" else "Online"),
+        "location": site.city
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "/" | abs(site.url) },
+        { "@type": "ListItem", "position": 2, "name": "Программы", "item": "/programmy/" | abs(site.url) },
+        { "@type": "ListItem", "position": 3, "name": title }
+      ]
+    }
+  ]
+} | json | safe }}
+{%- elif pageType == "news" %}
+{{ {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": title | truncate(110),
+  "datePublished": page.date | dateIso,
+  "image": (image or site.hero.image) | abs(site.url),
+  "author": org,
+  "publisher": org,
+  "mainEntityOfPage": page.url | abs(site.url)
+} | json | safe }}
+{%- else %}
+{{ { "@context": "https://schema.org", "@graph": [org, {
+  "@type": "WebSite",
+  "name": site.name,
+  "url": site.url + "/",
+  "inLanguage": "ru"
+}] } | json | safe }}
+{%- endif %}
+</script>

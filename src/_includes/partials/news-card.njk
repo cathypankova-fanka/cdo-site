@@ -1,0 +1,12 @@
+<article class="ncard">
+  {%- if item.data.image %}<a class="ncard__img" href="{{ item.url }}" tabindex="-1"><img src="{{ item.data.image }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="ncard__body">
+    {%- if item.data.badge %}<span class="badge">{{ item.data.badge }}</span>{% endif %}
+    <h3 class="ncard__title"><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+    {%- if item.data.excerpt %}<p class="ncard__text">{{ item.data.excerpt }}</p>{% endif %}
+    <div class="ncard__foot">
+      <time datetime="{{ item.date | dateIso }}">{{ item.date | dateRu }}</time>
+      <a class="link-arrow" href="{{ item.url }}" aria-label="Читать: {{ item.data.title }}">Подробнее <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</article>

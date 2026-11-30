@@ -1,0 +1,316 @@
+# Настройки админки Pages CMS (https://pagescms.org)
+# Вход в админку: https://app.pagescms.org -> войти через GitHub -> выбрать этот репозиторий.
+
+media:
+  input: src/uploads
+  output: /uploads
+
+content:
+  # ---------------- ПРОГРАММЫ ----------------
+  - name: programs
+    label: Программы обучения
+    type: collection
+    path: src/programs
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    exclude: [programs.11tydata.js]
+    view:
+      primary: title
+      fields: [title, category, featured, draft]
+      sort: [title, order]
+      default:
+        sort: title
+        order: asc
+        search: title
+    fields:
+      - name: title
+        label: Название программы
+        type: string
+        required: true
+      - name: category
+        label: Направление
+        type: select
+        required: true
+        options:
+          values:
+            - { value: ohrana-truda, label: "Охрана труда" }
+            - { value: pozharnaya-bezopasnost, label: "Пожарная безопасность" }
+            - { value: promyshlennaya-i-elektrobezopasnost, label: "Промышленная и электробезопасность" }
+            - { value: raboty-povyshennoy-opasnosti, label: "Работы повышенной опасности" }
+            - { value: rabochie-professii, label: "Рабочие профессии" }
+            - { value: transportnaya-bezopasnost, label: "Транспортная безопасность и БДД" }
+            - { value: stroitelnaya-bezopasnost, label: "Строительная безопасность" }
+            - { value: grazhdanskaya-oborona-i-antiterror, label: "Гражданская оборона и антитеррор" }
+            - { value: ekologiya, label: "Экология" }
+            - { value: radiacionnaya-bezopasnost, label: "Радиационная безопасность" }
+            - { value: specialnye-kursy, label: "Специальные курсы" }
+            - { value: delovye-programmy, label: "Деловые программы: ВЭД, СМК, патенты" }
+      - name: excerpt
+        label: Краткое описание (1–2 предложения, показывается в карточке и в поиске Яндекса)
+        type: text
+      - name: format
+        label: Формат обучения
+        type: select
+        default: "Очно / дистанционно"
+        options:
+          values: ["Очно", "Дистанционно", "Очно / дистанционно", "Очно / онлайн", "Очно / вебинар", "Онлайн", "Выезд на предприятие"]
+      - name: hours
+        label: Количество часов
+        type: number
+      - name: duration
+        label: Срок обучения (например, «2 месяца», «3 дня»)
+        type: string
+      - name: price
+        label: Стоимость (например, «25 000 руб.»; пусто = «по запросу»)
+        type: string
+      - name: document
+        label: Выдаваемый документ
+        type: string
+        default: "Удостоверение о повышении квалификации"
+      - name: image
+        label: Картинка (необязательно)
+        type: image
+      - name: body
+        label: Подробное описание программы
+        type: rich-text
+      - name: featured
+        label: Показывать на главной в блоке «Эксклюзивные программы»
+        type: boolean
+        default: false
+      - name: draft
+        label: Скрыть с сайта (черновик)
+        type: boolean
+        default: false
+      - name: order
+        label: Порядок в списке (меньше — выше)
+        type: number
+        default: 500
+      - name: slug
+        label: Адрес страницы латиницей (необязательно; если пусто — создаётся из названия). Не меняйте у опубликованных программ!
+        type: string
+      - name: seo_title
+        label: "SEO: заголовок для поисковиков (необязательно)"
+        type: string
+      - name: seo_description
+        label: "SEO: описание для поисковиков (необязательно)"
+        type: text
+
+  # ---------------- НОВОСТИ ----------------
+  - name: news
+    label: Новости и статьи
+    type: collection
+    path: src/news
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    exclude: [news.11tydata.js]
+    view:
+      primary: title
+      fields: [title, date, show_on_home]
+      default:
+        sort: date
+        order: desc
+        search: title
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: date
+        label: Дата публикации
+        type: date
+        required: true
+      - name: badge
+        label: Метка над заголовком (например, «Набор группы • 14–15 декабря»)
+        type: string
+      - name: excerpt
+        label: Анонс (2–3 предложения для карточки)
+        type: text
+        required: true
+      - name: image
+        label: Картинка
+        type: image
+      - name: body
+        label: Текст новости
+        type: rich-text
+      - name: show_on_home
+        label: Показывать на главной в блоке «Актуально»
+        type: boolean
+        default: true
+      - name: draft
+        label: Скрыть с сайта (черновик)
+        type: boolean
+        default: false
+      - name: slug
+        label: Адрес страницы латиницей (необязательно)
+        type: string
+      - name: seo_title
+        label: "SEO: заголовок (необязательно)"
+        type: string
+      - name: seo_description
+        label: "SEO: описание (необязательно)"
+        type: text
+
+  # ---------------- НАПРАВЛЕНИЯ ----------------
+  - name: categories
+    label: Направления (разделы каталога)
+    type: collection
+    path: src/categories
+    exclude: [categories.11tydata.js]
+    view:
+      primary: title
+      fields: [title, order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Название направления
+        type: string
+        required: true
+      - name: description
+        label: Описание (показывается вверху страницы направления и в поиске)
+        type: text
+      - name: order
+        label: Порядок (меньше — выше)
+        type: number
+      - name: icon
+        label: Иконка
+        type: select
+        options:
+          values: [helmet, fire, bolt, warning, wrench, truck, crane, shield, leaf, atom, star, briefcase]
+      - name: slug
+        label: Адрес латиницей (не менять!)
+        type: string
+        required: true
+      - name: seo_title
+        label: "SEO: заголовок (необязательно)"
+        type: string
+      - name: body
+        label: Текст внизу страницы направления (для продвижения, необязательно)
+        type: rich-text
+
+  # ---------------- СВЕДЕНИЯ ОБ ОРГАНИЗАЦИИ ----------------
+  - name: svedeniya
+    label: Сведения об образовательной организации
+    type: collection
+    path: src/svedeniya
+    filename: "{primary}.md"
+    exclude: [svedeniya.11tydata.js]
+    view:
+      primary: title
+      fields: [title, order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Название раздела
+        type: string
+        required: true
+      - name: body
+        label: Содержимое
+        type: rich-text
+      - name: order
+        label: Порядок в меню
+        type: number
+      - name: slug
+        label: Адрес латиницей (не менять у существующих)
+        type: string
+
+  # ---------------- СТРАНИЦЫ ----------------
+  - name: pages
+    label: Страницы (О центре, политика и т.п.)
+    type: collection
+    path: src/pages
+    filename: "{primary}.md"
+    exclude: [pages.11tydata.js]
+    view:
+      primary: title
+      fields: [title]
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: body
+        label: Содержимое
+        type: rich-text
+      - name: show_cta
+        label: Показывать форму заявки внизу
+        type: boolean
+      - name: slug
+        label: Адрес латиницей (не менять у существующих)
+        type: string
+      - name: seo_description
+        label: "SEO: описание (необязательно)"
+        type: text
+
+  # ---------------- НАСТРОЙКИ САЙТА ----------------
+  - name: site
+    label: Настройки сайта (контакты, главная)
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: name, label: Название организации, type: string }
+      - { name: short_name, label: Короткое название, type: string }
+      - { name: legal_name, label: Полное юридическое название, type: string }
+      - { name: url, label: "Адрес сайта (например, https://cdo-chel.ru)", type: string }
+      - { name: seo_title, label: "SEO: заголовок главной страницы", type: string }
+      - { name: seo_description, label: "SEO: описание главной страницы", type: text }
+      - { name: city, label: Город, type: string }
+      - { name: region, label: Регион, type: string }
+      - { name: postal_code, label: Индекс, type: string }
+      - { name: street, label: Улица и дом, type: string }
+      - { name: office, label: Офис, type: string }
+      - { name: work_hours, label: Часы работы, type: string }
+      - name: phones
+        label: Телефоны (первый — главный, показывается в шапке)
+        type: object
+        list: true
+        fields:
+          - { name: number, label: Номер, type: string }
+          - { name: label, label: Подпись, type: string }
+      - name: emails
+        label: Электронная почта (вторая — для заявок)
+        type: object
+        list: true
+        fields:
+          - { name: email, label: E-mail, type: string }
+          - { name: label, label: Подпись, type: string }
+      - { name: vk, label: Ссылка на группу ВКонтакте, type: string }
+      - { name: lms_url, label: "Ссылка на платформу обучения (кнопка «Личный кабинет»), пусто = не показывать", type: string }
+      - name: hero
+        label: Главный экран
+        type: object
+        fields:
+          - { name: eyebrow, label: Надпись над заголовком, type: string }
+          - { name: title, label: Заголовок (H1), type: text }
+          - { name: subtitle, label: Подзаголовок, type: text }
+          - { name: image, label: Фоновая картинка, type: image }
+      - name: stats
+        label: Цифры на главном экране
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Значение, type: string }
+          - { name: label, label: Подпись, type: string }
+      - name: advantages
+        label: Преимущества
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст, type: text }
+      - name: about
+        label: Обращение директора
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: person, label: ФИО, type: string }
+          - { name: position, label: Должность, type: string }
+          - { name: photo, label: Фото, type: image }
+          - { name: text, label: Текст, type: text }
+      - { name: form_endpoint, label: "Адрес сервиса приёма заявок (пусто = заявка открывается письмом)", type: string }
+      - { name: form_success, label: Сообщение после отправки заявки, type: string }
+      - { name: yandex_metrika_id, label: Номер счётчика Яндекс Метрики, type: string }
+      - { name: yandex_verification, label: Код подтверждения Яндекс Вебмастера, type: string }
+      - { name: google_verification, label: Код подтверждения Google Search Console, type: string }

@@ -1,0 +1,9 @@
+<dialog class="modal" id="lead-modal" aria-labelledby="lead-modal-title">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+    <h2 class="modal__title" id="lead-modal-title">Заявка на обучение</h2>
+    <p class="modal__sub">Перезвоним в течение рабочего дня, подберём программу и рассчитаем стоимость.</p>
+    {% set formProgram = title if pageType == "program" else "" %}
+    {% include "partials/lead-form.njk" %}
+  </div>
+</dialog>

@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+pageType: program
+---
+{%- set cat = (collections.categories | where("slug", category))[0] %}
+{%- set hasBody = content | striptags | length > 40 %}
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a><a href="/programmy/">Программы</a>
+      {%- if cat %}<a href="/napravleniya/{{ cat.data.slug }}/">{{ cat.data.title }}</a>{% endif %}
+      <span>{{ title | truncate(60) }}</span>
+    </nav>
+    <div class="program-head">
+      <div>
+        {%- if cat %}<a class="badge" href="/napravleniya/{{ cat.data.slug }}/">{{ cat.data.title }}</a>{% endif %}
+        <h1 class="h1">{{ title }}</h1>
+        {%- if excerpt %}<p class="lead">{{ excerpt }}</p>{% endif %}
+      </div>
+      <aside class="facts card">
+        <ul>
+          <li><svg class="ic"><use href="#i-cap"/></svg><span><small>Формат</small>{{ format or "Очно / дистанционно" }}</span></li>
+          {%- if hours %}<li><svg class="ic"><use href="#i-clock"/></svg><span><small>Объём</small>{{ hours }} ч.{% if duration %} • {{ duration }}{% endif %}</span></li>
+          {%- elif duration %}<li><svg class="ic"><use href="#i-clock"/></svg><span><small>Срок</small>{{ duration }}</span></li>{% endif %}
+          <li><svg class="ic"><use href="#i-doc"/></svg><span><small>Документ</small>{{ document or "Документ установленного образца (ФИС ФРДО)" }}</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span><small>Где</small>г. {{ site.city }}, {{ site.street }} или выезд на предприятие</span></li>
+        </ul>
+        <div class="facts__price"><small>Стоимость</small><b>{{ price or "по запросу" }}</b></div>
+        <button class="btn btn--accent btn--block" type="button" data-lead>Записаться на обучение</button>
+        <a class="btn btn--line btn--block" href="tel:{{ site.phones[0].number | tel }}">{{ site.phones[0].number }}</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="container article-wrap">
+  <article class="prose">
+    {%- if hasBody %}
+    {{ content | safe }}
+    {%- else %}
+    <h2>О программе</h2>
+    <p>Центр делового образования Южно-Уральской торгово-промышленной палаты проводит обучение по программе «{{ title }}»{% if cat %} (направление «{{ cat.data.title }}»){% endif %}. Занятия ведут преподаватели-практики с опытом работы на производстве.</p>
+    <p>Обучение возможно очно в учебном классе ЦДО ЮУТПП в Челябинске, дистанционно или с выездом преподавателя на ваше предприятие для корпоративной группы. Программа может быть адаптирована под задачи вашей организации.</p>
+    <h2>Что вы получите</h2>
+    <ul>
+      <li>Актуальные знания по требованиям действующего законодательства и нормативных документов.</li>
+      <li>Документ установленного образца по окончании обучения с внесением сведений в ФИС ФРДО (для программ ДПО и профобучения).</li>
+      <li>Консультации преподавателя и методическую поддержку в процессе обучения.</li>
+    </ul>
+    <p>Чтобы узнать стоимость, ближайшие даты и формат, позвоните по телефону <a href="tel:{{ site.phones[0].number | tel }}">{{ site.phones[0].number }}</a> или оставьте заявку на этой странице.</p>
+    {%- endif %}
+  </article>
+</div>
+
+{%- if cat %}
+{%- set related = collections.programs | where("category", category) %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Другие программы направления «{{ cat.data.title }}»</h2>
+      <a class="link-arrow" href="/napravleniya/{{ cat.data.slug }}/">Все программы <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="pgrid pgrid--compact">
+      {%- set shown = 0 %}
+      {%- for item in related %}{% if item.url != page.url and shown < 6 %}{% set shown = shown + 1 %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{% include "partials/cta.njk" %}

@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+pageType: news-list
+pagination:
+  data: collections.news
+  size: 12
+  alias: items
+permalink: "/novosti/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 }}/{% endif %}"
+title: Новости и статьи
+seo_description: Новости Центра делового образования ЮУТПП — наборы групп, изменения в законодательстве по охране труда, пожарной безопасности, БДД и разборы судебной практики.
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Новости</span></nav>
+    <h1 class="h1">Новости и статьи{% if pagination.pageNumber > 0 %} — страница {{ pagination.pageNumber + 1 }}{% endif %}</h1>
+    <p class="lead">Наборы групп, изменения в законодательстве и полезные разборы для работодателей.</p>
+  </div>
+</section>
+<div class="container section--pt0">
+  <div class="news-grid">
+    {%- for item in items %}{% include "partials/news-card.njk" %}{% endfor %}
+  </div>
+  {%- if pagination.pages.length > 1 %}
+  <nav class="pager" aria-label="Страницы">
+    {%- for href in pagination.hrefs %}
+    <a href="{{ href }}"{% if loop.index0 == pagination.pageNumber %} aria-current="page"{% endif %}>{{ loop.index }}</a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+</div>
+{% include "partials/cta.njk" %}

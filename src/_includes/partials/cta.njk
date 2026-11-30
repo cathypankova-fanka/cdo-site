@@ -1,0 +1,18 @@
+<section class="section cta" id="zayavka">
+  <div class="container cta__grid">
+    <div class="cta__text">
+      <h2 class="h2">Подберём обучение для вас или ваших сотрудников</h2>
+      <p>Оставьте заявку — методист перезвонит, подберёт программу, формат и рассчитает стоимость. Для корпоративных групп возможен выезд преподавателя на предприятие.</p>
+      <ul class="cta__contacts">
+        {%- for p in site.phones | limit(3) %}
+        <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:{{ p.number | tel }}">{{ p.number }}</a></li>
+        {%- endfor %}
+        <li><svg class="ic"><use href="#i-mail"/></svg><a href="mailto:{{ site.emails[1].email }}">{{ site.emails[1].email }}</a></li>
+      </ul>
+    </div>
+    <div class="cta__form card">
+      {% set formProgram = title if pageType == "program" else "" %}
+      {% include "partials/lead-form.njk" %}
+    </div>
+  </div>
+</section>

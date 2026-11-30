@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = seo_title or title -%}
+  {%- if page.url == "/" %}{% set fullTitle = site.seo_title %}{% else %}{% set fullTitle = pageTitle + " — " + site.short_name %}{% endif -%}
+  {%- set pageDesc = seo_description or excerpt or description or site.seo_description -%}
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ pageDesc | striptags | truncate(200) }}">
+  <link rel="canonical" href="{{ page.url | abs(site.url) }}">
+  {%- if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <meta property="og:type" content="{{ 'article' if pageType == 'news' else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{ pageTitle or site.seo_title }}">
+  <meta property="og:description" content="{{ pageDesc | striptags | truncate(200) }}">
+  <meta property="og:url" content="{{ page.url | abs(site.url) }}">
+  <meta property="og:image" content="{{ (image or site.hero.image) | abs(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if site.yandex_verification %}<meta name="yandex-verification" content="{{ site.yandex_verification }}">{% endif %}
+  {%- if site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
+  <meta name="theme-color" content="#123a6b">
+  <link rel="icon" href="/uploads/migrated/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  {% include "partials/schema.njk" %}
+  {%- if site.yandex_metrika_id %}
+  <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym({{ site.yandex_metrika_id }},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+  {%- endif %}
+</head>
+<body class="page-{{ pageType or 'default' }}">
+  {% include "partials/icons.njk" %}
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  {% include "partials/header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  {% include "partials/lead-modal.njk" %}
+  <script>window.SITE_FORM = {{ { endpoint: site.form_endpoint, email: site.emails[1].email if site.emails[1] else site.emails[0].email, success: site.form_success } | json | safe }};{% if site.yandex_metrika_id %} window.SITE_METRIKA = {{ site.yandex_metrika_id }};{% endif %}</script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

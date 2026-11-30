@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+pageType: category
+pagination:
+  data: collections.categories
+  size: 1
+  alias: cat
+eleventyComputed:
+  title: "{{ cat.data.title }}"
+  seo_title: "{{ cat.data.seo_title or (cat.data.title + ': обучение в Челябинске') }}"
+  seo_description: "{{ cat.data.description }}"
+permalink: "/napravleniya/{{ cat.data.slug }}/"
+---
+{%- set list = collections.programs | where("category", cat.data.slug) %}
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><a href="/programmy/">Программы</a><span>{{ cat.data.title }}</span></nav>
+    <div class="page-head__row">
+      <span class="cat__icon cat__icon--lg"><svg class="ic"><use href="#i-{{ cat.data.icon or 'star' }}"/></svg></span>
+      <div>
+        <h1 class="h1">{{ cat.data.title }}</h1>
+        <p class="lead">{{ cat.data.description }}</p>
+      </div>
+    </div>
+    <label class="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Поиск по {{ list.length }} программам направления…" data-search-input aria-label="Поиск программы">
+    </label>
+  </div>
+</section>
+
+<div class="container catalog" data-search-scope>
+  <section data-search-group>
+    <div class="pgrid pgrid--compact">
+      {%- for item in list %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
+    </div>
+  </section>
+  <p class="empty" data-search-empty hidden>Ничего не нашлось. <button class="linklike" type="button" data-lead>Оставьте заявку</button> — подберём программу.</p>
+  {%- if cat.content and cat.content | striptags %}
+  <div class="prose seo-text">{{ cat.content | safe }}</div>
+  {%- endif %}
+</div>
+
+{% include "partials/cta.njk" %}

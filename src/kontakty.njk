@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+pageType: contacts
+permalink: /kontakty/
+title: Контакты
+seo_description: Контакты ЦДО ЮУТПП — г. Челябинск, ул. Сони Кривой, 56. Телефоны для записи на обучение, электронная почта, схема проезда.
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Контакты</span></nav>
+    <h1 class="h1">Контакты</h1>
+  </div>
+</section>
+<div class="container contacts">
+  <div class="contacts__info">
+    <div class="card">
+      <h2 class="h3"><svg class="ic"><use href="#i-pin"/></svg>Адрес</h2>
+      <p>{{ site.postal_code }}, г. {{ site.city }}, {{ site.street }}, {{ site.office }}</p>
+      <p class="muted">{{ site.work_hours }}</p>
+    </div>
+    <div class="card">
+      <h2 class="h3"><svg class="ic"><use href="#i-phone"/></svg>Телефоны</h2>
+      <ul class="plain">
+        {%- for p in site.phones %}<li><a href="tel:{{ p.number | tel }}">{{ p.number }}</a> <span class="muted">— {{ p.label }}</span></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="h3"><svg class="ic"><use href="#i-mail"/></svg>Электронная почта</h2>
+      <ul class="plain">
+        {%- for e in site.emails %}<li><a href="mailto:{{ e.email }}">{{ e.email }}</a> <span class="muted">— {{ e.label }}</span></li>{% endfor %}
+      </ul>
+      {%- if site.vk %}<p><a class="footer__vk footer__vk--dark" href="{{ site.vk }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-vk"/></svg>Группа ВКонтакте</a></p>{% endif %}
+    </div>
+  </div>
+  <div class="contacts__map card">
+    <iframe title="Карта: {{ site.street }}, {{ site.city }}" src="https://yandex.ru/map-widget/v1/?text={{ ('г. ' + site.city + ', ' + site.street) | urlencode }}&z=16" loading="lazy" allowfullscreen></iframe>
+  </div>
+</div>
+{% include "partials/cta.njk" %}

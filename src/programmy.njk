@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+pageType: catalog
+permalink: /programmy/
+title: Программы обучения
+seo_title: Каталог программ обучения, повышения квалификации и переподготовки в Челябинске
+seo_description: Более 400 программ ЦДО ЮУТПП — охрана труда, пожарная и промышленная безопасность, рабочие профессии, ДОПОГ, БДД, экология. Очно и дистанционно, документы в ФИС ФРДО.
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Программы</span></nav>
+    <h1 class="h1">Программы обучения</h1>
+    <p class="lead">{{ collections.programs.length }} программ профессионального обучения, переподготовки и повышения квалификации. Найдите нужную программу или оставьте заявку — поможем подобрать.</p>
+    <label class="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Поиск: например, стропальщик, электробезопасность, ДОПОГ…" data-search-input aria-label="Поиск программы">
+    </label>
+    <div class="cat-pills">
+      {%- for c in collections.categories %}
+      <a class="pill" href="#{{ c.data.slug }}">{{ c.data.title }}</a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="container catalog" data-search-scope>
+  {%- for c in collections.categories %}
+  {%- set list = collections.programs | where("category", c.data.slug) %}
+  {%- if list.length %}
+  <section class="catalog__group" id="{{ c.data.slug }}" data-search-group>
+    <div class="section__head">
+      <h2 class="h2"><a href="/napravleniya/{{ c.data.slug }}/">{{ c.data.title }}</a></h2>
+      <span class="muted">{{ list.length }} {{ list.length | plural("программа", "программы", "программ") }}</span>
+    </div>
+    <div class="pgrid pgrid--compact">
+      {%- for item in list %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+  <p class="empty" data-search-empty hidden>Ничего не нашлось. Позвоните нам или <button class="linklike" type="button" data-lead>оставьте заявку</button> — подберём программу.</p>
+</div>
+
+{% include "partials/cta.njk" %}

@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+pageType: page
+---
+<section class="page-head">
+  <div class="container container--narrow">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>{{ title | truncate(60) }}</span></nav>
+    <h1 class="h1">{{ title }}</h1>
+  </div>
+</section>
+<div class="container container--narrow article-wrap">
+  <article class="prose">{{ content | safe }}</article>
+</div>
+{%- if show_cta %}{% include "partials/cta.njk" %}{% endif %}
