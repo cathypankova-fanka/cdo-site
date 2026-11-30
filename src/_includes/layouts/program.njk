@@ -14,7 +14,7 @@ pageType: program
     </nav>
     <div class="program-head">
       <div>
-        {%- if cat %}<a class="badge" href="/napravleniya/{{ cat.data.slug }}/">{{ cat.data.title }}</a>{% endif %}
+        {%- if cat %}<a class="badge" href="/napravleniya/{{ cat.data.slug }}/">{{ cat.data.title }}{% if code %} • РПО {{ code }}{% endif %}</a>{% endif %}
         <h1 class="h1">{{ name }}</h1>
         {%- if excerpt %}<p class="lead">{{ excerpt }}</p>
         {%- else %}<p class="lead">Обучение в Центре делового образования Южно-Уральской ТПП, Челябинск. Очно, дистанционно или с выездом преподавателя на ваше предприятие.</p>{% endif %}
@@ -49,6 +49,10 @@ pageType: program
     {%- endif %}
     <h2>Как записаться</h2>
     <p>Позвоните по телефону <a href="tel:{{ site.phones[0].number | tel }}">{{ site.phones[0].number }}</a> или оставьте заявку на этой странице — методист расскажет о ближайших датах, стоимости и подберёт удобный формат. Членам ЮУТПП и при обучении от 2 человек — скидка 10%.</p>
+    {%- endif %}
+    {%- if varieties and varieties.length %}
+    <h2>Разновидности работ{% if code %} (РПО {{ code }}){% endif %}</h2>
+    <ul>{% for v in varieties %}<li>{{ v }}</li>{% endfor %}</ul>
     {%- endif %}
     {%- if cat %}
     <p class="related-cat">Смотрите также все программы направления <a href="/napravleniya/{{ cat.data.slug }}/">«{{ cat.data.title }}»</a>.</p>

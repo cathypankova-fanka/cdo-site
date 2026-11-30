@@ -28,11 +28,11 @@ pageType: home
   <div class="container">
     <div class="section__head">
       <h2 class="h2">Направления обучения</h2>
-      <a class="link-arrow" href="/programmy/">Все {{ collections.programs.length }} программ <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="link-arrow" href="/programmy/">Все {{ collections.programList.length }} программ <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="cats">
       {%- for c in collections.categories %}
-      {%- set count = (collections.programs | where("category", c.data.slug)).length %}
+      {%- set count = (collections.programList | where("category", c.data.slug)).length %}
       <a class="cat" href="/napravleniya/{{ c.data.slug }}/">
         <span class="cat__icon"><svg class="ic"><use href="#i-{{ c.data.icon or 'star' }}"/></svg></span>
         <span class="cat__title">{{ c.data.title }}</span>

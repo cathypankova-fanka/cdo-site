@@ -16,7 +16,9 @@ module.exports = function (eleventyConfig) {
   // ---------- Коллекции ----------
   const byOrder = (a, b) => (a.data.order ?? 9999) - (b.data.order ?? 9999) || a.data.title.localeCompare(b.data.title, "ru");
   const visible = (i) => !i.data.draft;
-  eleventyConfig.addCollection("programs", (api) => api.getFilteredByGlob("src/programs/*.md").filter(visible).sort(byOrder));
+  // programs — программы с отдельной страницей; programList — все, включая строки «только в списке»
+  eleventyConfig.addCollection("programList", (api) => api.getFilteredByGlob("src/programs/*.md").filter(visible).sort(byOrder));
+  eleventyConfig.addCollection("programs", (api) => api.getFilteredByGlob("src/programs/*.md").filter((i) => visible(i) && !i.data.list_only).sort(byOrder));
   eleventyConfig.addCollection("offers", (api) => api.getFilteredByGlob("src/offers/*.md").filter(visible).sort(byOrder));
   eleventyConfig.addCollection("categories", (api) => api.getFilteredByGlob("src/categories/*.md").sort(byOrder));
   eleventyConfig.addCollection("svedeniya", (api) => api.getFilteredByGlob("src/svedeniya/*.md").filter(visible).sort(byOrder));
@@ -44,6 +46,8 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addFilter("exceptUrl", (arr, url) => (arr || []).filter((i) => i.url !== url));
   eleventyConfig.addFilter("featuredFirst", (arr) => [...(arr || [])].sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0)));
+  // адрес программы: своя страница или строка в таблице на странице направления
+  eleventyConfig.addFilter("programHref", (item) => item.url || `/napravleniya/${item.data.category}/#rpo-${item.data.code || item.fileSlug}`);
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("dateRu", (d) => {

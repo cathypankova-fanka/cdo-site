@@ -65,7 +65,7 @@ content:
     exclude: [programs.11tydata.js]
     view:
       primary: title
-      fields: [title, category, featured, draft]
+      fields: [title, category, list_only, draft]
       sort: [title, order]
       search: [title, excerpt]
       default:
@@ -122,6 +122,17 @@ content:
       - name: body
         label: Подробное описание программы
         type: rich-text
+      - name: list_only
+        label: Без отдельной страницы — только строка в таблице на странице направления (с кнопкой «Записаться»)
+        type: boolean
+        default: false
+      - name: code
+        label: Код работы повышенной опасности (номер РПО, только для этого направления)
+        type: number
+      - name: varieties
+        label: Разновидности работ (показываются по клику в таблице и на странице программы)
+        type: string
+        list: true
       - name: featured
         label: Показывать на главной в блоке «Эксклюзивные программы»
         type: boolean

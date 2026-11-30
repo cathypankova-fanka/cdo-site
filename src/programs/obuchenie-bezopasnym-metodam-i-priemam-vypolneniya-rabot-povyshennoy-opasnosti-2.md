@@ -6,6 +6,7 @@ format: "Очно / дистанционно"
 featured: false
 order: 210
 old_id: 117
+draft: true
 ---
 
 

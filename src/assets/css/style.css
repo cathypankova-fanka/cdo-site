@@ -260,13 +260,31 @@ a.topbar__item:hover { color: #fff; }
 .pager a[aria-current] { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
 
 /* Основные предложения (карточки на главной) */
-.ncard--accent { border: 2px solid var(--c-accent); box-shadow: var(--shadow); }
 .ncard--accent .badge { background: #fef3c7; color: #92400e; }
 .ncard__intro { margin: 0 0 6px; font-size: .9rem; font-weight: 600; color: var(--c-ink); }
 .ncard__items { margin: 0 0 16px; padding-left: 1.1em; font-size: .92rem; }
 .ncard__items li { margin: 4px 0; }
 .ncard__items .linklike { text-align: left; font-weight: 600; }
 .ncard__lead { font-weight: 700; font-size: .88rem; }
+
+/* Таблица видов работ */
+.offer__item-btn { flex: none; border: 1px solid var(--c-primary); background: #fff; color: var(--c-primary); border-radius: 999px; padding: 5px 14px; font-size: .82rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.offer__item-btn:hover { background: var(--c-primary); color: #fff; }
+.works { margin-top: 40px; }
+.works .muted { margin: -16px 0 20px; }
+.works__list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--c-line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.works__row { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: start; padding: 14px 18px; border-top: 1px solid var(--c-line); scroll-margin-top: 100px; }
+.works__row:first-child { border-top: 0; }
+.works__row:target { background: #fffbeb; }
+.works__code { font-weight: 800; color: var(--c-primary); font-size: .88rem; white-space: nowrap; padding-top: 2px; }
+.works__main summary, .works__name { font-weight: 600; color: var(--c-ink); line-height: 1.4; }
+.works__main summary { cursor: pointer; }
+.works__main summary::marker { color: var(--c-primary); }
+.works__var { margin: 10px 0 4px; padding-left: 1.1em; font-size: .9rem; color: var(--c-text); }
+.works__var li { margin: 4px 0; }
+.works__act { display: flex; gap: 14px; align-items: center; white-space: nowrap; }
+.pcard__code { display: inline-block; font-size: .75rem; font-weight: 800; color: var(--c-primary); background: color-mix(in srgb, var(--c-primary) 10%, #fff); padding: 1px 8px; border-radius: 999px; margin-right: 4px; vertical-align: 1px; }
+@media (max-width: 640px) { .works__row { grid-template-columns: 1fr; gap: 8px; } .works__act { justify-content: space-between; } }
 
 /* FAQ, связанные материалы */
 .faq { display: grid; gap: 10px; margin-top: 24px; }

@@ -12,6 +12,8 @@ eleventyComputed:
 permalink: "/napravleniya/{{ cat.data.slug }}/"
 ---
 {%- set list = collections.programs | where("category", cat.data.slug) %}
+{%- set allList = collections.programList | where("category", cat.data.slug) %}
+{%- set hasTable = (allList | where("list_only", true)).length > 0 %}
 <section class="page-head">
   <div class="container">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><a href="/programmy/">Программы</a><span>{{ cat.data.title }}</span></nav>
@@ -24,17 +26,57 @@ permalink: "/napravleniya/{{ cat.data.slug }}/"
     </div>
     <label class="search">
       <svg class="ic"><use href="#i-search"/></svg>
-      <input type="search" placeholder="Поиск по {{ list.length }} {{ list.length | plural('программе', 'программам', 'программам') }} направления…" data-search-input aria-label="Поиск программы">
+      <input type="search" placeholder="Поиск по {{ allList.length }} {{ allList.length | plural('программе', 'программам', 'программам') }} направления{% if hasTable %}: название или код РПО{% endif %}…" data-search-input aria-label="Поиск программы">
     </label>
   </div>
 </section>
 
 <div class="container catalog" data-search-scope>
+  {%- if hasTable %}
+  {%- if list.length %}
+  <section data-search-group>
+    <h2 class="h2">Популярные программы</h2>
+    <div class="pgrid pgrid--compact">
+      {%- for item in list | featuredFirst %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  <section class="works" data-search-group>
+    <div class="section__head">
+      <h2 class="h2">Все виды работ ({{ allList.length }})</h2>
+      <button class="btn btn--accent btn--sm" type="button" data-lead data-program="Комплексное обучение по нескольким видам работ повышенной опасности">Обучить по нескольким видам работ</button>
+    </div>
+    <p class="muted">Нажмите на название, чтобы увидеть разновидности работ. Нужно обучить сотрудников сразу по нескольким видам — пришлите перечень работ вашего предприятия, подберём комплексную программу.</p>
+    <ol class="works__list">
+      {%- for item in allList %}
+      {%- set wname = item.data.display_title or item.data.title %}
+      <li class="works__row" id="rpo-{{ item.data.code or item.fileSlug }}" data-search="{{ ('рпо' + (item.data.code or '') + ' рпо ' + (item.data.code or '') + ' ' + wname + ' ' + (item.data.varieties | join(' ') if item.data.varieties else '')) | lower }}">
+        <span class="works__code">{% if item.data.code %}РПО {{ item.data.code }}{% endif %}</span>
+        <div class="works__main">
+          {%- if item.data.varieties and item.data.varieties.length %}
+          <details>
+            <summary>{{ wname }}</summary>
+            <ul class="works__var">{% for v in item.data.varieties %}<li>{{ v }}</li>{% endfor %}</ul>
+          </details>
+          {%- else %}
+          <span class="works__name">{{ wname }}</span>
+          {%- endif %}
+        </div>
+        <span class="works__act">
+          {%- if item.url %}<a class="link-arrow" href="{{ item.url }}">Подробнее <svg class="ic"><use href="#i-arrow"/></svg></a>{% endif %}
+          <button class="offer__item-btn" type="button" data-lead data-program="Обучение безопасным методам и приёмам: {{ wname }}{% if item.data.code %} (РПО {{ item.data.code }}){% endif %}">Записаться</button>
+        </span>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- else %}
   <section data-search-group>
     <div class="pgrid pgrid--compact">
       {%- for item in list | featuredFirst %}{% set showExcerpt = false %}{% include "partials/program-card.njk" %}{% endfor %}
     </div>
   </section>
+  {%- endif %}
   <p class="empty" data-search-empty hidden>Ничего не нашлось. <button class="linklike" type="button" data-lead>Оставьте заявку</button> — подберём программу.</p>
 </div>
 

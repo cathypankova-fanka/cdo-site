@@ -10,7 +10,7 @@ seo_description: Более 400 программ ЦДО ЮУТПП — охра�
   <div class="container">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Программы</span></nav>
     <h1 class="h1">Программы обучения</h1>
-    <p class="lead">{{ collections.programs.length }} программ профессионального обучения, переподготовки и повышения квалификации. Найдите нужную программу или оставьте заявку — поможем подобрать.</p>
+    <p class="lead">{{ collections.programList.length }} программ профессионального обучения, переподготовки и повышения квалификации. Найдите нужную программу или оставьте заявку — поможем подобрать.</p>
     <label class="search">
       <svg class="ic"><use href="#i-search"/></svg>
       <input type="search" placeholder="Поиск: например, стропальщик, электробезопасность, ДОПОГ…" data-search-input aria-label="Поиск программы">
@@ -25,7 +25,7 @@ seo_description: Более 400 программ ЦДО ЮУТПП — охра�
 
 <div class="container catalog" data-search-scope>
   {%- for c in collections.categories %}
-  {%- set list = collections.programs | where("category", c.data.slug) %}
+  {%- set list = collections.programList | where("category", c.data.slug) %}
   {%- if list.length %}
   <section class="catalog__group" id="{{ c.data.slug }}" data-search-group>
     <div class="section__head">
