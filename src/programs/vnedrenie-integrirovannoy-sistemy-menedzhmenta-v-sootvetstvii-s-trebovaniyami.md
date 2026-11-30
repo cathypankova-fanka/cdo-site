@@ -3,8 +3,9 @@ title: "Внедрение интегрированной системы мен�
 slug: "vnedrenie-integrirovannoy-sistemy-menedzhmenta-v-sootvetstvii-s-trebovaniyami"
 category: "delovye-programmy"
 format: "Очно / дистанционно"
-featured: false
-order: 10
+excerpt: "Модуль по внедрению интегрированной системы менеджмента: качество, экология, безопасность пищевой продукции, охрана здоровья и безопасность труда. Очно, онлайн и корпоративно — по желанию слушателей."
+featured: true
+order: 4
 old_id: 307
 ---
 

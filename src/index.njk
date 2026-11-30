@@ -22,7 +22,9 @@ pageType: home
   </div>
 </section>
 
-<section class="section" id="napravleniya">
+{% include "partials/offers.njk" %}
+
+<section class="section section--tint" id="napravleniya">
   <div class="container">
     <div class="section__head">
       <h2 class="h2">Направления обучения</h2>
@@ -41,29 +43,15 @@ pageType: home
   </div>
 </section>
 
-{%- set homeNews = collections.news | where("show_on_home", true) %}
-{%- if homeNews.length %}
-<section class="section section--tint">
-  <div class="container">
-    <div class="section__head">
-      <h2 class="h2">Актуально: наборы групп и изменения в законодательстве</h2>
-      <a class="link-arrow" href="/novosti/">Все новости <svg class="ic"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="news-grid">
-      {%- for n in homeNews | limit(6) %}
-      {% set item = n %}{% include "partials/news-card.njk" %}
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-{%- endif %}
-
 {%- set featured = collections.programs | where("featured", true) %}
 {%- if featured.length %}
 <section class="section">
   <div class="container">
     <div class="section__head">
-      <h2 class="h2">Наши эксклюзивные очные и онлайн-программы</h2>
+      <div>
+        <h2 class="h2">Наши эксклюзивные очные и онлайн-программы</h2>
+        <p class="muted">Очно, онлайн и корпоративно — по желанию слушателей</p>
+      </div>
     </div>
     <div class="pgrid">
       {%- for item in featured %}
@@ -101,7 +89,22 @@ pageType: home
   </div>
 </section>
 
+{%- set latestNews = collections.news | limit(3) %}
+{%- if latestNews.length %}
 <section class="section section--tint">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Новости и статьи</h2>
+      <a class="link-arrow" href="/novosti/">Все новости <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="news-grid">
+      {%- for n in latestNews %}{% set item = n %}{% include "partials/news-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
   <div class="container seo-text prose">
     <h2>Обучение и повышение квалификации в Челябинске</h2>
     <p>{{ site.legal_name }} — образовательная организация дополнительного профессионального образования при Южно-Уральской торгово-промышленной палате. Мы проводим профессиональное обучение, переподготовку и повышение квалификации руководителей, специалистов и рабочих предприятий Челябинска и Челябинской области.</p>

@@ -6,7 +6,7 @@ badge: "Судебная практика ГИТ"
 excerpt: "Суд оставил в силе штраф ГИТ: в карте профрисков не указали угрозу пожара и взрыва, ссылки на подрядчика отклонили."
 show_on_home: false
 related_category: "ohrana-truda"
-related_programs: ["ocenka-i-upravlenie-professionalnymi-riskami-v-organizacii", "specialist-po-ohrane-truda", "audit-v-oblasti-ohrany-truda"]
+related_programs: ["ocenka-i-upravlenie-professionalnymi-riskami-v-organizacii", "audit-v-oblasti-ohrany-truda"]
 seo_title: "Карта профрисков и штраф ГИТ: разбор решения суда после гибели работника"
 ---
 

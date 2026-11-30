@@ -17,6 +17,7 @@ module.exports = function (eleventyConfig) {
   const byOrder = (a, b) => (a.data.order ?? 9999) - (b.data.order ?? 9999) || a.data.title.localeCompare(b.data.title, "ru");
   const visible = (i) => !i.data.draft;
   eleventyConfig.addCollection("programs", (api) => api.getFilteredByGlob("src/programs/*.md").filter(visible).sort(byOrder));
+  eleventyConfig.addCollection("offers", (api) => api.getFilteredByGlob("src/offers/*.md").filter(visible).sort(byOrder));
   eleventyConfig.addCollection("categories", (api) => api.getFilteredByGlob("src/categories/*.md").sort(byOrder));
   eleventyConfig.addCollection("svedeniya", (api) => api.getFilteredByGlob("src/svedeniya/*.md").filter(visible).sort(byOrder));
   eleventyConfig.addCollection("news", (api) =>

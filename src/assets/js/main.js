@@ -17,6 +17,13 @@
     var trigger = e.target.closest("[data-lead]");
     if (trigger && modal) {
       e.preventDefault();
+      // подставляем программу, по которой нажали «Заявка» (или возвращаем значение по умолчанию)
+      var prog = trigger.getAttribute("data-program");
+      var pf = modal.querySelector("[data-program-field]");
+      var ta = modal.querySelector("textarea");
+      if (pf && pf.dataset.def === undefined) { pf.dataset.def = pf.value; ta.dataset.def = ta.value; }
+      if (pf) pf.value = prog || pf.dataset.def;
+      if (ta) ta.value = prog ? "Интересует: " + prog : ta.dataset.def;
       if (typeof modal.showModal === "function") modal.showModal();
       else location.hash = "zayavka";
       var first = modal.querySelector("input:not([type=hidden]):not(.hp)");

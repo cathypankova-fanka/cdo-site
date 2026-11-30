@@ -5,7 +5,7 @@ category: "delovye-programmy"
 format: "Очно / онлайн"
 document: "Удостоверение о повышении квалификации"
 excerpt: "Разработка, внедрение и внутренний аудит СМК по ГОСТ Р ИСО 9001-2015, ГОСТ РВ 0015-002-2020 и ГОСТ Р ИСО 19011-2021."
-featured: true
+featured: false
 order: 70
 old_id: 17
 ---

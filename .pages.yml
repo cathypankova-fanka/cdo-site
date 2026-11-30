@@ -6,6 +6,65 @@ media:
   output: /uploads
 
 content:
+  # ---------------- ОСНОВНЫЕ ПРЕДЛОЖЕНИЯ НА ГЛАВНОЙ ----------------
+  - name: offers
+    label: Основные предложения на главной
+    type: collection
+    path: src/offers
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    exclude: [offers.11tydata.js]
+    view:
+      primary: title
+      fields: [title, order, draft]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: badge
+        label: Метка над заголовком (например, «Очный практикум • Каждый вторник с 10:00 до 16:00»)
+        type: string
+      - name: body
+        label: Описание
+        type: rich-text
+      - name: items_intro
+        label: Фраза перед списком (например, «Наш центр предлагает:»)
+        type: string
+      - name: items
+        label: Список программ / предложений (у каждого будет своя кнопка «Заявка»)
+        type: string
+        list: true
+      - name: items_plain
+        label: Список без кнопок «Заявка» (например, для цен)
+        type: boolean
+        default: false
+      - name: after_items
+        label: Текст под списком (необязательно)
+        type: string
+      - name: more_url
+        label: Ссылка «Подробнее» (адрес страницы на сайте, например /novosti/... или /programmy/...)
+        type: string
+      - name: more_label
+        label: Текст ссылки «Подробнее»
+        type: string
+      - name: cta_label
+        label: Текст кнопки (по умолчанию «Оставить заявку»)
+        type: string
+      - name: order
+        label: Порядок (меньше — выше)
+        type: number
+      - name: wide
+        label: Широкий блок во всю ширину (для самого главного предложения)
+        type: boolean
+        default: false
+      - name: draft
+        label: Скрыть с сайта
+        type: boolean
+        default: false
+
   # ---------------- ПРОГРАММЫ ----------------
   - name: programs
     label: Программы обучения
